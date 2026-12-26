@@ -18,6 +18,8 @@
 - A very large `FileLimit::Age` (e.g. `Duration::MAX`) no longer panics.
 - Compressing a file now truncates an existing `.gz` destination instead of leaving
   trailing data from an older file.
+- A log file is no longer removed if writing the end of its `.gz` file failed, for
+  example because the disk is full. The error is now returned.
 
 ## 0.8.0
 

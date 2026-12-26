@@ -30,6 +30,8 @@ pub(crate) fn compress(path: &Path) -> io::Result<()> {
     assert!(dest_path.exists());
     let mut encoder = GzEncoder::new(dest_file, flate2::Compression::default());
     io::copy(&mut src_file, &mut encoder)?;
+    // Dropping the encoder would ignore errors, and the source is removed next.
+    encoder.finish()?;
 
     fs::remove_file(path)?;
 
